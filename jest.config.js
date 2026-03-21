@@ -1,6 +1,19 @@
 module.exports = {
   transform: {
-    '^.+\\.js$': 'babel-jest',
+    '^.+\\.js$': [
+      'babel-jest',
+      {
+        presets: [
+          [
+            '@babel/preset-env',
+            {
+              targets: { node: 'current' },
+              modules: 'commonjs',
+            },
+          ],
+        ],
+      },
+    ],
   },
   coveragePathIgnorePatterns: [
     '<rootDir>/src/js/reader.js',
